@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>Entre Aventuras — Descubra seu personagem</title>
+<style>
+:root{
+  --bg:#f5f2eb;--paper:#fffdf8;--ink:#29352f;--muted:#68766d;
+  --green:#557665;--green-dark:#3e5d4d;--sage:#e6ede5;--sand:#eee5d6;
+  --line:#e3e0d6;--gold:#b58b51;--shadow:0 18px 50px rgba(48,61,51,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-serif,Georgia,"Times New Roman",serif;line-height:1.55}
+button{font:inherit}
+.page{min-height:100vh;padding:28px 18px 56px;background:
+ radial-gradient(ellipse at 8% 5%,rgba(205,220,202,.48),transparent 34%),
+ radial-gradient(ellipse at 95% 28%,rgba(234,219,192,.35),transparent 30%),var(--bg)}
+.shell{width:min(820px,100%);margin:0 auto}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 34px;color:var(--muted);font:600 11px/1.2 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{width:29px;height:29px;border:1px solid #a8b8a8;border-radius:50%;display:grid;place-items:center;color:var(--green);font-size:16px}
+.eyebrow{color:var(--green);font:700 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(2.5rem,7vw,4.5rem);line-height:1.02;letter-spacing:-.045em;font-weight:500;max-width:650px;margin:16px 0}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;font-weight:500;margin:10px 0 14px}
+h3{font-size:1.18rem;font-weight:600;margin-bottom:8px}
+.lead{font-size:1.12rem;color:var(--muted);max-width:600px}
+.hero{padding:38px 0 26px}
+.hero-note{display:inline-flex;align-items:center;gap:9px;color:var(--green-dark);background:var(--sage);border-radius:99px;padding:8px 13px;font:600 12px system-ui,sans-serif;margin:12px 0 25px}
+.hero-note span{font-size:15px}
+.primary,.secondary{border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:.18s ease;font:650 14px system-ui,sans-serif}
+.primary{background:var(--green-dark);color:white;box-shadow:0 8px 18px rgba(62,93,77,.16)}
+.primary:hover{background:#304b3d;transform:translateY(-1px)}
+.secondary{background:transparent;color:var(--green-dark);border:1px solid #b9c7b9}
+.secondary:hover{background:var(--sage)}
+button:focus-visible{outline:3px solid #c49b60;outline-offset:3px}
+.footnote{font:12px system-ui,sans-serif;color:var(--muted);margin-top:18px}
+.panel{background:var(--paper);border:1px solid rgba(210,213,200,.8);border-radius:22px;box-shadow:var(--shadow);padding:clamp(22px,5vw,42px)}
+.hidden{display:none!important}
+.progress-wrap{margin-bottom:28px}
+.progress-meta{display:flex;justify-content:space-between;gap:12px;font:600 12px system-ui,sans-serif;color:var(--muted);margin-bottom:9px}
+.track{height:5px;background:#e9e9df;border-radius:9px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--green);border-radius:9px;transition:width .25s}
+.question-kicker{font:700 11px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.question-title{font-size:clamp(1.5rem,4vw,2.05rem);line-height:1.2;font-weight:500;margin:12px 0 10px}
+.question-help{color:var(--muted);font-size:1rem;margin-bottom:23px}
+.answers{display:grid;gap:11px}
+.answer{display:flex;align-items:flex-start;gap:14px;width:100%;text-align:left;padding:16px;border:1px solid var(--line);border-radius:15px;background:#fffefa;color:var(--ink);cursor:pointer;transition:.16s}
+.answer:hover{border-color:#a7b9a9;background:#f7faf5}
+.answer.selected{border-color:var(--green);background:var(--sage);box-shadow:inset 0 0 0 1px var(--green)}
+.answer .letter{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#f0eee6;color:var(--green-dark);font:700 12px system-ui,sans-serif}
+.answer.selected .letter{background:var(--green-dark);color:white}
+.answer .answer-text{font-size:1rem}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:26px}
+.nav .primary:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.result-intro{color:var(--muted);max-width:640px}
+.result-section{padding:25px 0;border-top:1px solid var(--line)}
+.result-section:first-of-type{border-top:0;padding-top:10px}
+.profile{background:var(--sage);padding:22px;border-radius:17px;margin:22px 0}
+.profile p:last-child{margin-bottom:0}
+.result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.result-card{background:#fffefa;border:1px solid var(--line);border-radius:15px;padding:17px}
+.result-card small,.tagline{font:700 10px system-ui,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.result-card strong{display:block;font-size:1.17rem;margin:5px 0}
+.result-card p{font-size:.92rem;color:var(--muted);margin:0}
+.main-pick{border:1px solid #c7d3c5;background:linear-gradient(145deg,#f1f6ef,#fffdf8);border-radius:19px;padding:22px}
+.main-pick .name{font-size:1.8rem;margin:4px 0 13px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 14px}
+.pill{background:#e8eee6;color:#405e4c;border-radius:99px;padding:6px 10px;font:600 11px system-ui,sans-serif}
+.alt-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.alt{border:1px solid var(--line);border-radius:13px;padding:14px;background:#fffefa}
+.alt strong{display:block;margin-bottom:4px}
+.alt p{margin:0;color:var(--muted);font-size:.9rem}
+.disclaimer{font:12px/1.5 system-ui,sans-serif;color:var(--muted);background:#f3f0e8;padding:14px;border-radius:12px}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+@media(max-width:560px){.topline{margin-bottom:20px}.hero{padding-top:24px}.result-grid,.alt-list{grid-template-columns:1fr}.panel{border-radius:17px}.nav{align-items:stretch}.nav button{padding:12px 16px}}
+</style>
+</head>
+<body>
+<div class="page">
+ <main class="shell">
+  <div class="topline">
+   <div class="brand"><span class="mark">✧</span><span>Entre Aventuras</span></div>
+   <span>D&amp;D · Livro do Jogador 2024</span>
+  </div>
+
+  <section id="intro" class="hero">
+   <div class="eyebrow">Uma pequena jornada de descoberta</div>
+   <h1>Que personagem<br>vive em você?</h1>
+   <p class="lead">Responda a algumas perguntas sobre escolhas, sonhos e jeitos de encarar o mundo. No fim, você recebe ideias de personagem para sua próxima aventura.</p>
+   <div class="hero-note"><span>✦</span> Não precisa conhecer as regras para começar.</div><br>
+   <button class="primary" id="start">Descobrir meu personagem <span aria-hidden="true">→</span></button>
+   <p class="footnote">São 12 perguntas rápidas. Não existe resposta certa ou errada.</p>
+  </section>
+
+  <section id="quiz" class="panel hidden" aria-live="polite">
+   <div class="progress-wrap">
+    <div class="progress-meta"><span id="progress-label">PERGUNTA 1 DE 12</span><span id="progress-percent">8%</span></div>
+    <div class="track"><div class="fill" id="progress-fill"></div></div>
+   </div>
+   <div class="question-kicker" id="q-kicker">Um começo</div>
+   <h2 class="question-title" id="q-title"></h2>
+   <p class="question-help" id="q-help">Escolha a resposta que mais combina com você.</p>
+   <div class="answers" id="answers"></div>
+   <div class="nav">
+    <button class="secondary" id="back">← Voltar</button>
+    <button class="primary" id="next" disabled>Continuar →</button>
+   </div>
+  </section>
+
+  <section id="results" class="panel hidden" aria-live="polite">
+   <div class="eyebrow">Seu mapa de possibilidades</div>
+   <h2>Há mais de um caminho para sua aventura.</h2>
+   <p class="result-intro">Estas sugestões foram escolhidas a partir das suas respostas. Use-as como ponto de partida — o personagem continua sendo seu.</p>
+   <div id="result-content"></div>
+   <div class="result-actions">
+    <button class="primary" id="restart">Refazer as perguntas ↻</button>
+    <button class="secondary" id="print">Imprimir resultado</button>
+   </div>
+  </section>
+ </main>
+</div>
+<script>
+const questions = [
+ {k:"O primeiro passo",t:"Você chega a um lugar novo e percebe que algo estranho está acontecendo. O que faz?",a:[
+  ["Observo com calma e tento entender o que está por trás daquilo.",["study","magic","wisdom","elf","sage","wizard","cleric"]],
+  ["Procuro conversar com as pessoas e descobrir o que elas sabem.",["social","charm","help","human","bard","acolyte","artist"]],
+  ["Vou explorar por conta própria. Lugares desconhecidos me chamam.",["explore","stealth","nature","gnome","ranger","guide","traveler"]],
+  ["Procuro quem está em perigo e tento ajudar.",["protect","brave","strength","aasimar","paladin","guard","folk"]]
+ ]},
+ {k:"Diante do desafio",t:"Seu grupo encontra um obstáculo difícil. Qual papel parece mais natural para você?",a:[
+  ["Encontrar uma saída inteligente que ninguém pensou.",["study","craft","magic","gnome","artificer","scholar","scribe"]],
+  ["Manter o grupo unido e levantar o ânimo de todos.",["social","charm","help","halfling","bard","artist","folk"]],
+  ["Tomar a frente quando alguém precisa ser corajoso.",["brave","protect","strength","orc","fighter","soldier","guard"]],
+  ["Perceber detalhes, rastros e caminhos que passaram despercebidos.",["explore","nature","stealth","elf","ranger","guide","sailor"]]
+ ]},
+ {k:"Uma habilidade especial",t:"Se pudesse desenvolver uma habilidade extraordinária, qual escolheria?",a:[
+  ["Conhecer segredos, histórias e saberes esquecidos.",["study","magic","wisdom","tiefling","wizard","scholar","scribe"]],
+  ["Inspirar os outros com palavras, arte ou presença.",["social","charm","help","aasimar","bard","artist","noble"]],
+  ["Ter domínio do corpo, da técnica e do movimento.",["discipline","brave","strength","dwarf","monk","soldier","farmer"]],
+  ["Sentir uma ligação profunda com a natureza e seus ciclos.",["nature","explore","wisdom","firbolg","druid","guide","farmer"]]
+ ]},
+ {k:"O que mais importa",t:"Qual destas ideias você gostaria de levar consigo durante uma aventura?",a:[
+  ["Conhecimento: entender o mundo é uma forma de liberdade.",["study","magic","wisdom","gnome","wizard","scholar","scribe"]],
+  ["Liberdade: quero escolher meu próprio caminho.",["explore","independence","stealth","halfling","rogue","traveler","criminal"]],
+  ["Lealdade: ninguém do meu grupo deve ficar para trás.",["protect","help","social","dwarf","paladin","folk","guard"]],
+  ["Coragem: mesmo com medo, vale a pena fazer o que é certo.",["brave","discipline","strength","dragonborn","fighter","soldier","folk"]]
+ ]},
+ {k:"Seu jeito de agir",t:"Quando surge um problema inesperado, você costuma...",a:[
+  ["Pensar, planejar e só então agir.",["study","discipline","wisdom","dwarf","wizard","scholar","artisan"]],
+  ["Improvisar e confiar na criatividade.",["charm","craft","independence","gnome","bard","charlatan","artist"]],
+  ["Agir rápido e resolver no caminho.",["brave","strength","explore","orc","barbarian","soldier","sailor"]],
+  ["Observar o ambiente e usar o que ele oferece.",["nature","stealth","explore","elf","ranger","guide","farmer"]]
+ ]},
+ {k:"Laços",t:"Que tipo de companhia você gostaria de ter ao seu lado?",a:[
+  ["Pessoas diferentes, com histórias e ideias próprias.",["social","curiosity","help","human","bard","merchant","folk"]],
+  ["Um grupo pequeno em que todos confiam uns nos outros.",["loyalty","protect","discipline","dwarf","paladin","guard","soldier"]],
+  ["Companheiros livres, que gostam de descobrir o desconhecido.",["explore","independence","nature","gnome","ranger","traveler","sailor"]],
+  ["Alguém que me desafie a aprender e enxergar além.",["study","magic","curiosity","tiefling","warlock","scholar","noble"]]
+ ]},
+ {k:"O cenário ideal",t:"Qual lugar parece ter mais histórias para contar?",a:[
+  ["Uma biblioteca antiga, cheia de mapas e mistérios.",["study","magic","wisdom","gnome","wizard","scribe","scholar"]],
+  ["Uma cidade movimentada, com música, encontros e segredos.",["social","charm","stealth","tiefling","rogue","charlatan","criminal"]],
+  ["Uma floresta vasta, com trilhas que quase ninguém conhece.",["nature","explore","wisdom","elf","druid","guide","farmer"]],
+  ["Uma estrada perigosa, levando a algo que vale a jornada.",["brave","independence","protect","dragonborn","fighter","soldier","sailor"]]
+ ]},
+ {k:"Poder e responsabilidade",t:"Se recebesse um poder muito grande, o que faria primeiro?",a:[
+  ["Estudaria seus limites para usá-lo com cuidado.",["study","discipline","magic","gnome","wizard","scholar","scribe"]],
+  ["Usaria para proteger quem não consegue se defender.",["protect","help","brave","aasimar","paladin","folk","guard"]],
+  ["Tentaria descobrir de onde ele veio e o que significa.",["curiosity","magic","independence","tiefling","sorcerer","hermit","noble"]],
+  ["Aprenderia a conviver com ele e com o mundo natural.",["nature","wisdom","explore","elf","druid","guide","farmer"]]
+ ]},
+ {k:"Seu ritmo",t:"Em uma viagem longa, qual parte você mais gostaria de aproveitar?",a:[
+  ["Conversar, contar histórias e conhecer gente.",["social","charm","help","halfling","bard","merchant","artist"]],
+  ["Treinar, superar limites e ficar mais preparado.",["discipline","strength","brave","orc","monk","soldier","farmer"]],
+  ["Explorar paisagens, ruínas e caminhos diferentes.",["explore","nature","curiosity","elf","ranger","traveler","sailor"]],
+  ["Ter tempo para ler, pensar e fazer descobertas.",["study","wisdom","magic","gnome","wizard","scribe","scholar"]]
+ ]},
+ {k:"Uma causa",t:"Qual causa faria você sair da sua rotina para se envolver?",a:[
+  ["Defender alguém que está sendo tratado injustamente.",["protect","help","brave","aasimar","paladin","folk","guard"]],
+  ["Descobrir a verdade sobre um mistério antigo.",["study","curiosity","magic","tiefling","warlock","hermit","scholar"]],
+  ["Preservar um lugar ou uma comunidade importante.",["nature","loyalty","wisdom","elf","druid","guide","farmer"]],
+  ["Enfrentar uma ameaça que parece maior do que todos nós.",["strength","brave","discipline","dragonborn","fighter","soldier","guard"]]
+ ]},
+ {k:"Seu legado",t:"Quando as pessoas contarem histórias sobre você, o que gostaria que lembrassem?",a:[
+  ["Que eu ajudei pessoas a encontrarem sua própria voz.",["social","charm","help","human","bard","folk","artist"]],
+  ["Que eu descobri coisas que mudaram a forma de ver o mundo.",["study","curiosity","magic","gnome","wizard","scholar","scribe"]],
+  ["Que fui livre e nunca deixei de explorar.",["explore","independence","stealth","halfling","rogue","traveler","sailor"]],
+  ["Que fui alguém em quem podiam confiar nos momentos difíceis.",["protect","loyalty","brave","dwarf","paladin","guard","soldier"]]
+ ]},
+ {k:"A última escolha",t:"Qual frase mais combina com a aventura que você gostaria de viver?",a:[
+  ["Há sempre algo novo para aprender.",["study","curiosity","magic","wizard","scholar","scribe","gnome"]],
+  ["O mundo é grande demais para ficar parado.",["explore","independence","nature","ranger","traveler","sailor","elf"]],
+  ["Uma boa história fica melhor quando é compartilhada.",["social","charm","help","bard","artist","folk","halfling"]],
+  ["Se alguém precisa de ajuda, eu quero estar lá.",["protect","brave","loyalty","paladin","guard","folk","aasimar"]]
+ ]}
+];
+
+const species = [
+ {id:"human",name:"Humano",desc:"Versátil, adaptável e cheio de possibilidades.",tags:["social","independence","curiosity","help"]},
+ {id:"aasimar",name:"Aasimar",desc:"Alguém tocado por uma força celestial, com um brilho especial.",tags:["protect","brave","help","wisdom"]},
+ {id:"dragonborn",name:"Draconato",desc:"Uma presença marcante, ligada a uma herança dracônica.",tags:["brave","strength","discipline"]},
+ {id:"dwarf",name:"Anão",desc:"Firme, resistente e ligado à tradição e aos seus companheiros.",tags:["loyalty","discipline","protect","strength"]},
+ {id:"elf",name:"Elfo",desc:"Uma pessoa de sentidos atentos, curiosa e ligada ao mundo ao redor.",tags:["nature","explore","wisdom","study"]},
+ {id:"gnome",name:"Gnomo",desc:"Inventivo, curioso e sempre pronto para descobrir como as coisas funcionam.",tags:["study","craft","curiosity","magic"]},
+ {id:"goliath",name:"Golias",desc:"Alguém de grande vigor, que gosta de testar seus próprios limites.",tags:["strength","brave","discipline","independence"]},
+ {id:"halfling",name:"Pequenino",desc:"Sociável, esperto e capaz de encontrar alegria nos pequenos momentos.",tags:["social","charm","stealth","help"]},
+ {id:"orc",name:"Orc",desc:"Determinado e intenso, com força para seguir em frente.",tags:["strength","brave","independence","discipline"]},
+ {id:"tiefling",name:"Tiefling",desc:"Uma pessoa com uma herança incomum e uma presença difícil de ignorar.",tags:["magic","independence","curiosity","charm"]}
+];
+const classes = [
+ {id:"barbarian",name:"Bárbaro",desc:"Enfrenta perigos com força, coragem e instinto.",tags:["strength","brave","independence"]},
+ {id:"bard",name:"Bardo",desc:"Usa criatividade, presença e talento para inspirar e transformar situações.",tags:["social","charm","help"]},
+ {id:"warlock",name:"Bruxo",desc:"Recebe poder por meio de um vínculo misterioso e busca entender seu preço.",tags:["magic","curiosity","independence"]},
+ {id:"cleric",name:"Clérigo",desc:"Une fé, propósito e poder para ajudar ou proteger.",tags:["protect","wisdom","help"]},
+ {id:"druid",name:"Druida",desc:"Tem uma ligação profunda com a natureza e suas forças.",tags:["nature","wisdom","explore"]},
+ {id:"sorcerer",name:"Feiticeiro",desc:"A magia faz parte de quem é; seu poder vem de dentro.",tags:["magic","independence","curiosity"]},
+ {id:"fighter",name:"Guerreiro",desc:"Treina para dominar técnicas e estar pronto para qualquer desafio.",tags:["discipline","strength","brave"]},
+ {id:"rogue",name:"Ladino",desc:"Confia na observação, na agilidade e em soluções inesperadas.",tags:["stealth","independence","explore"]},
+ {id:"wizard",name:"Mago",desc:"Estuda a magia com método, paciência e curiosidade.",tags:["study","magic","wisdom"]},
+ {id:"monk",name:"Monge",desc:"Busca domínio do corpo e da mente por meio de disciplina.",tags:["discipline","wisdom","strength"]},
+ {id:"paladin",name:"Paladino",desc:"Segue um ideal com coragem e protege aquilo em que acredita.",tags:["protect","brave","loyalty"]},
+ {id:"ranger",name:"Patrulheiro",desc:"Explora lugares selvagens e sabe lidar com perigos pelo caminho.",tags:["explore","nature","stealth"]}
+];
+const origins = [
+ {id:"acolyte",name:"Acólito",desc:"Cresceu perto de um templo, de uma fé ou de uma tradição espiritual.",tags:["wisdom","help","protect"]},
+ {id:"artisan",name:"Artesão",desc:"Aprendeu um ofício e sabe transformar ideias em objetos.",tags:["craft","discipline","study"]},
+ {id:"artist",name:"Artista",desc:"Encontrou na expressão e na criatividade uma forma de viver.",tags:["social","charm","craft"]},
+ {id:"charlatan",name:"Charlatão",desc:"Aprendeu a ler pessoas e a usar conversa e disfarces.",tags:["charm","stealth","independence"]},
+ {id:"criminal",name:"Criminoso",desc:"Conhece os caminhos discretos e as regras não escritas das ruas.",tags:["stealth","independence","explore"]},
+ {id:"scholar",name:"Erudito",desc:"Passou muito tempo estudando e buscando respostas.",tags:["study","curiosity","wisdom"]},
+ {id:"farmer",name:"Fazendeiro",desc:"Conhece o trabalho da terra e o valor da persistência.",tags:["nature","discipline","strength"]},
+ {id:"guard",name:"Guarda",desc:"Já teve a responsabilidade de proteger pessoas e lugares.",tags:["protect","discipline","loyalty"]},
+ {id:"guide",name:"Guia",desc:"Conhece trilhas, caminhos e como ajudar outros a atravessá-los.",tags:["explore","nature","help"]},
+ {id:"folk",name:"Herói do Povo",desc:"Fez algo importante por sua comunidade e ganhou seu respeito.",tags:["help","brave","loyalty"]},
+ {id:"sailor",name:"Marinheiro",desc:"Viveu entre viagens, trabalho em equipe e horizontes distantes.",tags:["explore","independence","brave"]},
+ {id:"merchant",name:"Mercador",desc:"Aprendeu a negociar, viajar e criar relações.",tags:["social","charm","curiosity"]},
+ {id:"noble",name:"Nobre",desc:"Cresceu perto de poder, etiqueta e responsabilidades.",tags:["social","discipline","magic"]},
+ {id:"scribe",name:"Escriba",desc:"Trabalhou com registros, textos e conhecimento organizado.",tags:["study","craft","wisdom"]},
+ {id:"soldier",name:"Soldado",desc:"Conhece disciplina, companheirismo e a vida de treinamento.",tags:["discipline","brave","strength"]},
+ {id:"traveler",name:"Viajante",desc:"Passou por muitos lugares e aprendeu a se adaptar.",tags:["explore","independence","curiosity"]}
+];
+const subclass = {
+ barbarian:["Berserker","Coração Selvagem","Árvore do Mundo","Zelote"],
+ bard:["Dança","Glamour","Conhecimento","Valor"],
+ warlock:["Arquifada","Celestial","Ínfero","Grande Antigo"],
+ cleric:["Vida","Luz","Enganação","Guerra"],
+ druid:["Terra","Lua","Mar","Estrelas"],
+ sorcerer:["Aberrante","Mecânica","Dracônica","Magia Selvagem"],
+ fighter:["Mestre de Batalha","Campeão","Cavaleiro Arcano","Guerreiro Psiônico"],
+ rogue:["Trapaceiro Arcano","Assassino","Lâmina Psíquica","Ladrão"],
+ wizard:["Abjurador","Adivinhador","Evocador","Ilusionista"],
+ monk:["Misericórdia","Sombra","Elementos","Mão Aberta"],
+ paladin:["Devoção","Glória","Anciões","Vingança"],
+ ranger:["Mestre das Feras","Andarilho Feérico","Perseguidor Sombrio","Caçador"]
+};
+const speciesVariant = {
+ human:["Humano"],aasimar:["Revelação Celestial: Asas Celestiais","Revelação Celestial: Radiação Interior","Revelação Celestial: Véu Necrótico"],
+ dragonborn:["Negro","Azul","Latão","Bronze","Cobre","Ouro","Verde","Vermelho","Prata","Branco"],
+ dwarf:["Anão"],elf:["Drow","Alto Elfo","Elfo da Floresta"],gnome:["Gnomo da Floresta","Gnomo das Rochas"],
+ goliath:["Nuvem","Fogo","Gelo","Colina","Pedra","Tempestade"],halfling:["Pequenino"],orc:["Orc"],
+ tiefling:["Abissal","Ctônico","Infernal"]
+};
+let current=0, answers=Array(questions.length).fill(null);
+const $=id=>document.getElementById(id);
+$("start").onclick=()=>{$("intro").classList.add("hidden");$("quiz").classList.remove("hidden");renderQuestion()};
+$("back").onclick=()=>{if(current>0){current--;renderQuestion()}else{$("quiz").classList.add("hidden");$("intro").classList.remove("hidden")}};
+$("next").onclick=()=>{if(answers[current]===null)return;if(current<questions.length-1){current++;renderQuestion()}else showResults()};
+function renderQuestion(){
+ const q=questions[current];$("q-kicker").textContent=q.k;$("q-title").textContent=q.t;
+ $("progress-label").textContent=`PERGUNTA ${current+1} DE ${questions.length}`;
+ const pct=Math.round((current+1)/questions.length*100);$("progress-percent").textContent=pct+"%";$("progress-fill").style.width=pct+"%";
+ $("answers").innerHTML="";
+ q.a.forEach((a,i)=>{const b=document.createElement("button");b.className="answer"+(answers[current]===i?" selected":"");b.type="button";
+ const letter=document.createElement("span");letter.className="letter";letter.textContent=String.fromCharCode(65+i);
+ const txt=document.createElement("span");txt.className="answer-text";txt.textContent=a[0];b.append(letter,txt);
+ b.onclick=()=>{answers[current]=i;renderQuestion()};$("answers").appendChild(b)});
+ $("back").textContent=current===0?"← Início":"← Voltar";$("next").disabled=answers[current]===null;
+ $("next").textContent=current===questions.length-1?"Ver minhas sugestões ✧":"Continuar →";
+}
+function scoreAll(){
+ const score={};const add=(id,n=1)=>score[id]=(score[id]||0)+n;
+ answers.forEach((choice,qi)=>{if(choice===null)return;questions[qi].a[choice][1].forEach(tag=>add(tag))});
+ return score;
+}
+function rank(items,score){return [...items].map(x=>({...x,score:x.tags.reduce((s,t)=>s+(score[t]||0),0)})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name))}
+function pickSubclass(classId,score){
+ const list=subclass[classId]||[];const preferred={
+ bard:["Glamour","Conhecimento","Valor","Dança"],druid:["Estrelas","Terra","Lua","Mar"],wizard:["Adivinhador","Ilusionista","Abjurador","Evocador"],
+ paladin:["Devoção","Glória","Anciões","Vingança"],ranger:["Andarilho Feérico","Caçador","Mestre das Feras","Perseguidor Sombrio"],
+ rogue:["Ladrão","Trapaceiro Arcano","Lâmina Psíquica","Assassino"],fighter:["Mestre de Batalha","Campeão","Guerreiro Psiônico","Cavaleiro Arcano"],
+ barbarian:["Coração Selvagem","Árvore do Mundo","Zelote","Berserker"],warlock:["Grande Antigo","Arquifada","Celestial","Ínfero"],
+ cleric:["Vida","Luz","Enganação","Guerra"],monk:["Mão Aberta","Misericórdia","Elementos","Sombra"],sorcerer:["Magia Selvagem","Dracônica","Aberrante","Mecânica"]
+ }[classId]||list;
+ return preferred[0]||list[0];
+}
+function chooseVariant(id,score){
+ const list=speciesVariant[id]||[];
+ if(id==="elf")return (score.study||0)>=(score.nature||0)?"Alto Elfo":(score.stealth||0)>2?"Drow":"Elfo da Floresta";
+ if(id==="gnome")return (score.craft||0)>=(score.nature||0)?"Gnomo das Rochas":"Gnomo da Floresta";
+ if(id==="tiefling")return (score.magic||0)>=(score.protect||0)?"Infernal":(score.wisdom||0)>2?"Ctônico":"Abissal";
+ if(id==="dragonborn")return (score.protect||0)>=(score.strength||0)?"Bronze":(score.magic||0)>2?"Azul":"Vermelho";
+ if(id==="goliath")return (score.explore||0)>2?"Nuvem":(score.discipline||0)>2?"Pedra":"Colina";
+ if(id==="aasimar")return (score.protect||0)>=(score.magic||0)?"Asas Celestiais":(score.wisdom||0)>2?"Radiação Interior":"Véu Necrótico";
+ return list[0]||"";
+}
+function profileText(s){
+ const top=Object.entries(s).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const has=t=>top.includes(t);
+ let parts=[];
+ if(has("study")||has("curiosity"))parts.push("Você gosta de entender o que existe por trás das coisas e não se contenta com respostas fáceis.");
+ if(has("protect")||has("help")||has("loyalty"))parts.push("As pessoas e os laços que cria têm peso nas suas escolhas; você tende a se importar com o caminho do grupo.");
+ if(has("explore")||has("independence"))parts.push("Há em você vontade de descobrir lugares, testar possibilidades e escolher o próprio rumo.");
+ if(has("brave")||has("strength")||has("discipline"))parts.push("Você parece valorizar a coragem, a persistência e a capacidade de agir quando chega a hora.");
+ if(has("social")||has("charm"))parts.push("Você também encontra força na conversa, na criatividade e na troca com outras pessoas.");
+ if(has("nature")||has("wisdom"))parts.push("Você demonstra afinidade com equilíbrio, observação e uma ligação mais próxima com o mundo natural.");
+ if(!parts.length)parts=["Suas respostas apontam para alguém flexível, que pode encontrar diversão em caminhos bem diferentes."];
+ return parts.slice(0,3).join(" ");
+}
+function explain(item,kind){
+ const desc=item.desc;
+ return desc;
+}
+function showResults(){
+ const s=scoreAll(),sp=rank(species,s),cl=rank(classes,s),or=rank(origins,s);
+ const mainSp=sp[0],mainCl=cl[0],mainOr=or[0];
+ const sub=pickSubclass(mainCl.id,s),variant=chooseVariant(mainSp.id,s);
+ const speciesAlt=sp.slice(1,3),classAlt=cl.slice(1,3),originAlt=or.slice(1,3);
+ const altHtml=(arr)=>arr.map(x=>`<div class="alt"><strong>${x.name}</strong><p>${x.desc}</p></div>`).join("");
+ $("result-content").innerHTML=`
+ <div class="profile"><div class="eyebrow">Seu perfil de aventureiro</div><p>${profileText(s)}</p></div>
+ <div class="result-section"><div class="eyebrow">Sua recomendação principal</div>
+ <div class="main-pick"><div class="tagline">Uma combinação para começar</div><div class="name">${mainSp.name}</div>
+ <div class="pills"><span class="pill">Espécie</span><span class="pill">${variant}</span></div>
+ <h3>${mainCl.name} — ${sub}</h3><p>${mainCl.desc} ${mainSp.desc}</p>
+ <h3>Origem: ${mainOr.name}</h3><p>${mainOr.desc}</p>
+ <p style="margin-top:14px;color:var(--muted)">Essa combinação reúne características que aparecem com frequência nas suas respostas: ${[...mainSp.tags,...mainCl.tags].filter(t=>(s[t]||0)>1).slice(0,4).join(", ")||"curiosidade e vontade de aventura"}.</p></div></div>
+ <div class="result-section"><div class="eyebrow">Outras espécies</div><h3>Outras espécies que podem fazer sentido para você</h3><div class="alt-list">${altHtml(speciesAlt)}</div></div>
+ <div class="result-section"><div class="eyebrow">Outros caminhos</div><h3>Outras classes em que você pode se divertir</h3><div class="alt-list">${altHtml(classAlt)}</div></div>
+ <div class="result-section"><div class="eyebrow">Seu passado</div><h3>Origens que também podem combinar</h3><div class="alt-list">${altHtml(originAlt)}</div></div>
+ <p class="disclaimer">Este resultado é uma recomendação para inspirar sua criação, não uma regra. Você pode misturar as sugestões, escolher outra subclasse ou criar alguém completamente diferente. As opções de espécie e subclasse seguem o Livro do Jogador de D&amp;D 2024.</p>`;
+ $("quiz").classList.add("hidden");$("results").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);current=0;$("results").classList.add("hidden");$("intro").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})};
+$("print").onclick=()=>window.print();
+</script>
+</body>
+</html>
